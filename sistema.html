@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>SISTEMA ESCOLAR</h1>
+    <h2>Cadastro de alunos</h2>
+
+    <div class="form">
+        <form action="#" method="post">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="idade">Idade</label>
+            <input type="number" id="idade" name="idade" min="1" max="120">
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="curso">Curso</label>
+            <select id="curso" name="curso">
+                <option value="Técnico de informática">Técnico de informática</option>
+                <option value="Mecatrônica">Mecatrônica</option>
+                <option value="Técnico de segurança">Técnico de segurança</option>
+                <option value="Eletromecânica">Eletromecânica</option>
+            </select>
+
+            <label for="turma">Turma</label>
+            <input type="text" id="turma" name="turma">
+
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone">
+
+            <button type="submit">Cadastro de alunos</button>
+        </form>
+
+        <section class="cadastros">
+            <h2>Alunos cadastrados</h2>
+            <ul id="lista-alunos" class="lista-alunos">
+                <li class="vazio">Nenhum aluno cadastrado ainda.</li>
+            </ul>
+        </section>
+    </div>
+
+    <script>
+        const form = document.querySelector('form');
+        const listaAlunos = document.getElementById('lista-alunos');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const aluno = {
+                nome: form.nome.value.trim(),
+                idade: form.idade.value,
+                email: form.email.value.trim(),
+                curso: form.curso.value,
+                turma: form.turma.value.trim(),
+                telefone: form.telefone.value.trim()
+            };
+
+            if (!aluno.nome || !aluno.email) {
+                return;
+            }
+
+            const vazio = document.querySelector('.lista-alunos .vazio');
+            if (vazio) {
+                vazio.remove();
+            }
+
+            const item = document.createElement('li');
+            item.className = 'aluno-item';
+            item.innerHTML = `
+                <div class="aluno-info">
+                    <strong>${aluno.nome}</strong>
+                    <span>${aluno.curso}</span>
+                    <span>Turma: ${aluno.turma || 'N/A'}</span>
+                    <span>Idade: ${aluno.idade || 'N/A'}</span>
+                    <span>Telefone: ${aluno.telefone || 'N/A'}</span>
+                    <a href="mailto:${aluno.email}">${aluno.email}</a>
+                </div>
+                <button type="button" class="remove-btn">Remover</button>
+            `;
+
+            listaAlunos.appendChild(item);
+            form.reset();
+        });
+
+        listaAlunos.addEventListener('click', function(event) {
+            if (!event.target.classList.contains('remove-btn')) {
+                return;
+            }
+
+            const item = event.target.closest('.aluno-item');
+            if (item) {
+                item.remove();
+            }
+
+            const itens = listaAlunos.querySelectorAll('.aluno-item');
+            if (itens.length === 0) {
+                const vazioItem = document.createElement('li');
+                vazioItem.className = 'vazio';
+                vazioItem.textContent = 'Nenhum aluno cadastrado ainda.';
+                listaAlunos.appendChild(vazioItem);
+            }
+        });
+    </script>
+</body>
+
+</html>
